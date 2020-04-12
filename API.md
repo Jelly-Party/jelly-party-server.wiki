@@ -25,7 +25,8 @@ The server may be asked to forward a instruction to all clients of a given party
          "type":"videoUpdate",
          "data":{
             "variant":"play",
-            "tick":1000
+            "tick":1000,
+            "peer":"Somebody"
          }
       }
    }
@@ -42,7 +43,8 @@ The server can tell clients to `play`, `pause` or `seek` within the context of t
    "type":"videoUpdate",
    "data":{
       "variant":"playPause",
-      "tick":1000
+      "tick":1000,
+      "peer":"Somebody"
    }
 }
 ```
