@@ -60,6 +60,7 @@ The server can instruct clients to update their party state. Among other things,
          "partyId":"someId",
          "peers":[
             {
+               "uuid":"someUUID",
                "clientName":"clientXYZ",
                "currentlyWatching":"www.youtube.com"
             }
