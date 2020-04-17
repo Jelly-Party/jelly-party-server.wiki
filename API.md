@@ -3,14 +3,20 @@
 The following API is in place. Changes will be documented in this Wiki.
 
 ## Server
-Servers must respond to the following instructions.
-### Joining a party
-A client wishes to join a party. He will then receive video updates (`play`, `pause`, `seek`) & party status updates (somebody joined or left the party).
+Servers must act on the following instructions.
+### Join a party instruction
+A client wishes to join a party. He thereby subscribes to video updates (`play`, `pause`, `seek`) & party state updates (e.g. when somebody joins or leaves the party).
 ```json
 {
    "type":"join",
-   "clientName":"clientXYZ",
-   "partyId":"someId"
+   "data":{
+      "guid":"client-guid",
+      "partyId":"someId",
+      "clientState":{
+         "clientName":"guest",
+         "currentlyWatching":"www.example.com"
+      }
+   }
 }
 ```
 Leaving a party is handled when a Websocket closes. There is no specific instruction to leave a party.
@@ -19,24 +25,35 @@ The server may be asked to forward a instruction to all clients of a given party
 ```json
 {
    "type":"forward",
-   "partyId":"someId",
    "data":{
       "commandToForward":{
          "type":"videoUpdate",
          "data":{
             "variant":"play",
-            "tick":1000,
-            "peer":"Somebody"
+            "tick":1000
          }
+      }
+   }
+}
+```
+### Client Update Instruction
+Clients can send this instruction, if they wish to update their client state.
+
+```json
+{
+   "type":"clientUpdate",
+   "data":{
+      "newClientState":{
+         "currentlyWatching":"www.youtube.com"
       }
    }
 }
 ```
 
 ## Clients
-Clients must respond to the following instructions:
+Clients must act on the following instructions:
 
-### Video Instruction
+### Video Update Instruction
 The server can tell clients to `play`, `pause` or `seek` within the context of the video currently present in the client's tab's DOM. 
 ```json
 {
@@ -44,12 +61,16 @@ The server can tell clients to `play`, `pause` or `seek` within the context of t
    "data":{
       "variant":"playPause",
       "tick":1000,
-      "peer":"Somebody"
+      "peer":{
+         "uuid":"client-party-uuid",
+         "clientName":"clientXYZ",
+         "currentlyWatching":"www.youtube.com"
+      }
    }
 }
 ```
 
-### Update Party State
+### Party State Update Instruction
 The server can instruct clients to update their party state. Among other things, this tells the client which peers are currently present in the party and what Website they're currently on.
 ```json
 {
@@ -60,7 +81,7 @@ The server can instruct clients to update their party state. Among other things,
          "partyId":"someId",
          "peers":[
             {
-               "uuid":"someUUID",
+               "uuid":"client-party-uuid",
                "clientName":"clientXYZ",
                "currentlyWatching":"www.youtube.com"
             }
