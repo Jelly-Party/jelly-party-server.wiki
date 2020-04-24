@@ -41,10 +41,19 @@ Clients can send this instruction, if they wish to update their client state.
 
 ```json
 {
-   "type":"clientUpdate",
+   "type":"videoUpdate",
    "data":{
-      "newClientState":{
-         "currentlyWatching":"www.youtube.com"
+      "variant":"playPause",
+      "tick":1000,
+      "peer":{
+         "uuid":"client-party-uuid",
+         "clientName":"clientXYZ",
+         "currentlyWatching":"www.youtube.com",
+         "favicon":"https://example.com/favicon.ico",
+         "videoState":{
+            "playing":"true/false",
+            "currentTime":2345
+         }
       }
    }
 }
