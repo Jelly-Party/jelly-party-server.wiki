@@ -13,8 +13,14 @@ A client wishes to join a party. He thereby subscribes to video updates (`play`,
       "guid":"client-guid",
       "partyId":"someId",
       "clientState":{
-         "clientName":"guest",
-         "currentlyWatching":"www.example.com"
+         "uuid":"client-party-uuid",
+         "clientName":"clientXYZ",
+         "currentlyWatching":"www.youtube.com",
+         "favicon":"https://example.com/favicon.ico",
+         "videoState":{
+            "paused":"true",
+            "currentTime":0
+         }
       }
    }
 }
@@ -41,17 +47,13 @@ Clients can send this instruction, if they wish to update their client state.
 
 ```json
 {
-   "type":"videoUpdate",
+   "type":"clientUpdate",
    "data":{
-      "variant":"playPause",
-      "tick":1000,
-      "peer":{
-         "uuid":"client-party-uuid",
-         "clientName":"clientXYZ",
+      "newClientState":{
          "currentlyWatching":"www.youtube.com",
          "favicon":"https://example.com/favicon.ico",
          "videoState":{
-            "playing":"true/false",
+            "paused":"true/false",
             "currentTime":2345
          }
       }
@@ -71,9 +73,7 @@ The server can tell clients to `play`, `pause` or `seek` within the context of t
       "variant":"playPause",
       "tick":1000,
       "peer":{
-         "uuid":"client-party-uuid",
-         "clientName":"clientXYZ",
-         "currentlyWatching":"www.youtube.com"
+         "uuid":"client-party-uuid"
       }
    }
 }
@@ -92,7 +92,11 @@ The server can instruct clients to update their party state. Among other things,
             {
                "uuid":"client-party-uuid",
                "clientName":"clientXYZ",
-               "currentlyWatching":"www.youtube.com"
+               "currentlyWatching":"www.example.com",
+               "videoState":{
+                  "paused":"true/false",
+                  "currentTime":2345
+               }
             }
          ]
       }
