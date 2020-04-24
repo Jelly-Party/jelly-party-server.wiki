@@ -64,6 +64,17 @@ Clients can send this instruction, if they wish to update their client state.
 ## Clients
 Clients must act on the following instructions:
 
+### Set UUID instruction
+The server responds to a client's join request with the Set UUID instruction. This is necessary so that the client can identify himself using his `uuid`.
+```json
+{
+   "type":"setUUID",
+   "data":{
+      "uuid":"unique-party-identifier"
+   }
+}
+```
+
 ### Video Update Instruction
 The server can tell clients to `play`, `pause` or `seek` within the context of the video currently present in the client's tab's DOM. 
 ```json
