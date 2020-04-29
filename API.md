@@ -27,7 +27,7 @@ A client wishes to join a party. He thereby subscribes to video updates (`play`,
 ```
 Leaving a party is handled when a Websocket closes. There is no specific instruction to leave a party.
 ### Forward instruction
-The server may be asked to forward a instruction to all clients of a given party. The server will forward instructions of type `videoUpdate`, of which valid variants are `play`, `pause` & `seek`, as well as instructions of type `chatMessage`. Note that the server checks the `type` of forward commands and restricts it to `chatMessage` and `videoUpdate` in order to prevent unauthorized commands from being forwarded.
+The server may be asked to forward a instruction to all clients of a given party. The server will forward instructions of type `videoUpdate`, of which valid variants are `play`, `pause` & `seek`, as well as instructions of type `chatMessage`. Note that the server checks the `type` of forward commands and restricts it to `chatMessage` and `videoUpdate` in order to prevent unauthorized commands from being forwarded. Furthermore, the server will add a `peer` to `commandToForward.data`, so that clients can figure out who the command originates from.
 ```json
 {
    "type":"forward",
